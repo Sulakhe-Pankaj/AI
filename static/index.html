@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HTML & CSS RAG</title>
+  <link rel="stylesheet" href="/static/style.css">
+
+</head>
+<body>
+  <div class="container">
+    <h2>Ask Anything About HTML & CSS</h2>
+
+    <div class="input-box">
+      <input type="text" id="q" placeholder="Type your question..." />
+      <button onclick="send()">Submit</button>
+    </div>
+
+    <h3>Answer:</h3>
+    <p id="ans"></p>
+  </div>
+
+<script>
+async function send() {
+  const q = document.getElementById("q").value.trim();
+  if(!q) return;
+
+  document.getElementById("ans").innerText = "Loading...";
+
+  try {
+    const r = await fetch("http://127.0.0.1:5000/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: q })
+    });
+
+    const d = await r.json();
+    document.getElementById("ans").innerText = d.answer;
+  } catch {
+    document.getElementById("ans").innerText = "Backend not reachable";
+  }
+}
+</script>
+
+</body>
+</html>
