@@ -95,7 +95,3 @@ Searching lecture content
 
 Question-answering over video material
 
-
-
-
-# AI
